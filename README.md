@@ -15,25 +15,26 @@ A self-contained set of documents for bootstrapping and maintaining Claude Code 
 
 ---
 
-## Why These Docs Exist (the short version)
+## Why These Docs Exist
 
-A previous version of these seed docs produced 7 working CLAUDE.md files across a real working set of repos. Auditing those outputs surfaced consistent issues:
+If you build apps with Claude but don't have a software engineering background — "vibecoding" — you've probably hit this wall: the first few sessions feel like magic, but a few weeks in the project gets *harder* to work on, not easier. Claude forgets choices you made last week. New features contradict old ones. You can't tell what's done vs. half-done. Fixing one thing quietly breaks another. The app has grown too complicated to hold in your head — and Claude, which starts every session from scratch, can't hold it either.
 
-- ~150 lines of identical boilerplate (Session Rituals, Plan Mode, Commit Conventions, Playwright rules) duplicated in every project's CLAUDE.md
-- Project-specific content (Current Priority, Architecture) buried at the bottom of every file
-- Two real-world patterns ("Critical Warnings — Read First" from Lee_CRM and "What This Is NOT" from Black_Box) proven valuable but absent from the seeds
-- Playwright MCP installed unconditionally even on backend-only projects
-- Test counts tracked everywhere, always stale
-- Current Development Priority tables that became unbounded changelogs
+These docs are an opinionated scaffold that fixes that. They give every project the same small set of files Claude reads at the start of each session, so it rebuilds your full context instead of guessing.
 
-The v2 seeds fix these by:
+**What the scaffold gives you:**
 
-1. **Pushing cross-project content to user-level** (`~/.claude/CLAUDE.md`) so each project's CLAUDE.md only carries the project-specific delta.
-2. **Reordering the template** so project-specific content is at the top.
-3. **Adding the proven real-world patterns** (Critical Warnings, What This Is NOT, Quick Start, Troubleshooting) as first-class sections.
-4. **Gating Playwright** on a yes/no question.
-5. **Adding length discipline rules** (≤30 line architecture, ≤10 priority rows, no exact test counts).
-6. **Standardizing what previously diverged** (SESSION_HISTORY ordering = newest at bottom; one canonical `/docupdate` skill).
+- **`CLAUDE.md`** (per project) — the front page. What the project is, what it deliberately isn't, what's in progress, critical gotchas, how to build and run it.
+- **`SESSION_HISTORY.md`** — an append-only log Claude updates at the end of each session. Next session, Claude reads the tail and picks up where you left off instead of guessing.
+- **`ARCHITECTURE.md`** — the long-form explanation of how the parts fit together. Detail that would bloat `CLAUDE.md` lives here.
+- **`DEVELOPMENT_PLAN.md`** — the roadmap. What's next, what's later, what you decided against and why.
+- **`/docupdate` skill** — a slash command that keeps all of the above in sync, so you don't have to remember to update them by hand.
+- **User-level `CLAUDE.md`** (installed once on your machine) — personal rules that apply to every project: how you want Claude to reply, session rituals, commit conventions, when Claude should pause and ask before doing something risky.
+
+**Why structure matters if you're vibecoding:**
+
+Professional engineers absorb these habits over years on teams — design docs, code reviews, session handoffs, change logs. Vibecoding skips all of that, which is part of why it feels fast. But those habits exist because, without them, codebases rot: decisions get forgotten, features contradict, and nobody (including the original author) can safely change anything. This scaffold is a minimum dose of that discipline, designed to be maintained mostly *by Claude* with your input — so it slows you down as little as possible while keeping the project from turning into spaghetti you can't untangle.
+
+The two seed files in this folder (`new-project-seed.md` and `existing-project-seed.md`) are recipes Claude follows to install this scaffold into any project. Install once per project. After that, the scaffold is just part of the project — you mostly just run `/docupdate` at the end of each session and keep building.
 
 ---
 
